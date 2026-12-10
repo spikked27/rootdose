@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "sensor": {
+      "status": {"default": "mdi:sprout"},
+      "starting_dose": {"default": "mdi:water-plus"},
+      "last_success": {"default": "mdi:water-check"},
+      "dryback": {"default": "mdi:water-minus"}
+    },
+    "switch": {"control": {"default": "mdi:watering-can"}},
+    "button": {
+      "resume": {"default": "mdi:play-circle-outline"},
+      "reset": {"default": "mdi:restore"}
+    }
+  }
+}

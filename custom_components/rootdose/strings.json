@@ -1,0 +1,108 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a plant",
+        "description": "Use the raw soil probe for report freshness and the plant integration's moisture limits. Give RootDose sole responsibility for automatic watering of this pump.",
+        "data": {
+          "name": "Plant name",
+          "plant": "Plant profile",
+          "probe": "Soil moisture probe",
+          "pump": "Pump switch",
+          "dry_limit": "Plant minimum soil moisture",
+          "wet_limit": "Plant maximum soil moisture",
+          "reservoir_empty": "Reservoir empty sensor",
+          "previous_watering": "Previous watering timestamp"
+        },
+        "data_description": {
+          "reservoir_empty": "Optional. On means the reservoir is empty.",
+          "previous_watering": "Optional. Import the previous controller's latest attempt during setup so the minimum interval is honored."
+        }
+      },
+      "control": {
+        "title": "Set watering limits",
+        "description": "Automatic control is enabled after setup. Use a conservative target and pump times appropriate for this pot.",
+        "data": {
+          "target": "Settled moisture target",
+          "starter_seconds": "Initial pump dose",
+          "session_seconds": "Total pump time limit per watering",
+          "soak_minutes": "Wait after each dose",
+          "minimum_hours": "Minimum hours between watering attempts",
+          "confirm_minutes": "Time soil must stay below its minimum",
+          "fresh_minutes": "Maximum age of the probe reading before watering",
+          "window_start": "Watering window opens",
+          "window_end": "Watering window closes"
+        }
+      }
+    },
+    "abort": {"already_configured": "This pump already has a RootDose controller."},
+    "error": {
+      "budget": "Choose a total pump time at least as long as the initial dose.",
+      "limits": "The selected plant moisture limits must be available.",
+      "same_limit": "Choose different entities for the minimum and maximum.",
+      "target": "The target must fall between the plant's minimum and maximum.",
+      "window": "The watering window must open and close on the same day."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tune watering",
+        "data": {
+          "target": "Settled moisture target",
+          "starter_seconds": "Initial pump dose",
+          "session_seconds": "Total pump time limit per watering",
+          "soak_minutes": "Wait after each dose",
+          "minimum_hours": "Minimum hours between watering attempts",
+          "confirm_minutes": "Time soil must stay below its minimum",
+          "fresh_minutes": "Maximum age of the probe reading before watering",
+          "window_start": "Watering window opens",
+          "window_end": "Watering window closes"
+        }
+      }
+    },
+    "error": {
+      "budget": "Choose a total pump time at least as long as the initial dose.",
+      "limits": "The selected plant moisture limits must be available.",
+      "target": "The target must fall between the plant's minimum and maximum.",
+      "window": "The watering window must open and close on the same day."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Watering status",
+        "state": {
+          "starting": "Starting",
+          "evaluating": "Checking the plant",
+          "paused": "Paused",
+          "waiting_for_probe": "Waiting for a recent soil reading",
+          "check_limits": "Check plant moisture limits",
+          "soil_moist": "Soil moisture is sufficient",
+          "confirming_dry": "Confirming dry soil",
+          "reservoir_empty": "Reservoir empty",
+          "reservoir_unavailable": "Reservoir sensor unavailable",
+          "minimum_interval": "Waiting between waterings",
+          "outside_window": "Outside watering hours",
+          "pump_unavailable": "Pump unavailable or already running",
+          "watering": "Watering",
+          "soaking": "Waiting for water to soak in",
+          "target_reached": "Moisture target reached",
+          "dose_limit": "Dose limit reached",
+          "no_response": "No measurable moisture rise",
+          "no_fresh_reading": "No new moisture reading after the dose",
+          "pump_unconfirmed": "Pump state could not be confirmed",
+          "interrupted": "Watering interrupted"
+        }
+      },
+      "starting_dose": {"name": "Learned starting dose"},
+      "last_success": {"name": "Last verified watering"},
+      "dryback": {"name": "Average time to dry again"}
+    },
+    "switch": {"control": {"name": "Automatic watering"}},
+    "button": {
+      "resume": {"name": "Resume after fault"},
+      "reset": {"name": "Reset learned dose"}
+    }
+  }
+}
